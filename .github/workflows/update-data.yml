@@ -32,7 +32,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -215,7 +215,7 @@ jobs:
 
       - name: Commit Updated Data Files
         if: steps.compare.outputs.changed == 'true' && inputs.dry_run != 'true'
-        uses: EndBug/add-and-commit@a94899bca583c204427a224a7af87c02f9b325d5 # v9.1.4
+        uses: EndBug/add-and-commit@cc9c08ba6c8df3b93a8f2db63e89b98368ae2ae8 # v11.1.1
         with:
           message: "Archive tiger mosquito colonisation data for ${{ steps.date.outputs.iso_date }} (${{ steps.compare.outputs.data_hash }}) [skip ci]"
           add: "tiger_mosquito_colonisation_in_france.geojson metadata.json SNAPSHOT.md feature_history.csv feature_history_snapshots.csv"
@@ -236,7 +236,7 @@ jobs:
 
       - name: Upload dry-run artifact
         if: inputs.dry_run == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.compare.outputs.release_tag }}-dry-run-tiger-mosquito-data
           path: |
